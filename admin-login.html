@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QudTech Admin | Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand" href="index.html">Qud<span>Tech</span></a>
+    <div class="eyebrow">Private workspace</div>
+    <h1>Welcome back.</h1>
+    <p class="login-copy">Sign in to manage your contact pipeline.</p>
+    <form id="login-form" class="login-form">
+      <label>Email<input id="login-email" type="email" autocomplete="email" required /></label>
+      <label>Password<input id="login-password" type="password" autocomplete="current-password" required /></label>
+      <div class="login-error" id="login-error" role="alert" hidden></div>
+      <button class="btn-primary" id="login-button" type="submit"><i class="fas fa-arrow-right-to-bracket"></i> Sign in</button>
+    </form>
+    <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to public site</a>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin-login.js"></script>
+</body>
+</html>

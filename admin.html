@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QudTech Admin | Leads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">Qud<span>Tech</span></a>
+      <div class="sidebar-kicker">Workspace</div>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a class="sidebar-link active" href="admin.html"><i class="fas fa-chart-line"></i> Leads</a>
+        <a class="sidebar-link" href="index.html"><i class="fas fa-arrow-up-right-from-square"></i> Public site</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Secure workspace</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">QudTech / Admin</div>
+          <h1>Lead intelligence</h1>
+          <p>Keep every new opportunity moving.</p>
+        </div>
+        <button class="logout-button" id="logout-button" type="button"><i class="fas fa-arrow-right-from-bracket"></i><span>Log out</span></button>
+      </header>
+
+      <div class="page-content">
+        <div class="state-panel" id="page-state" hidden></div>
+
+        <section class="stats-grid" id="stats-grid" aria-label="Lead statistics">
+          <article class="stat-card stat-total"><div class="stat-icon"><i class="fas fa-layer-group"></i></div><div><span>Total Leads</span><strong id="stat-total">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon"><i class="fas fa-sparkles"></i></div><div><span>New</span><strong id="stat-new">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon"><i class="fas fa-phone"></i></div><div><span>Contacted</span><strong id="stat-contacted">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon"><i class="fas fa-comments"></i></div><div><span>In Discussion</span><strong id="stat-in-discussion">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon"><i class="fas fa-trophy"></i></div><div><span>Won</span><strong id="stat-won">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon"><i class="fas fa-flag"></i></div><div><span>Lost</span><strong id="stat-lost">0</strong></div></article>
+        </section>
+
+        <section class="leads-section">
+          <div class="section-heading"><div><div class="eyebrow">Pipeline</div><h2>Contact messages</h2></div><button class="icon-button" id="refresh-button" type="button" aria-label="Refresh leads" title="Refresh leads"><i class="fas fa-rotate"></i></button></div>
+          <div class="table-wrap" id="leads-wrap">
+            <table class="leads-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Status</th><th>Date</th><th><span class="sr-only">Open</span></th></tr></thead>
+              <tbody id="leads-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden><i class="fas fa-inbox"></i><h3>No leads yet</h3><p>New contact messages will appear here.</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="lead-dialog" id="lead-dialog">
+    <div class="dialog-header"><div><div class="eyebrow">Lead details</div><h2 id="dialog-name">Lead</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Close details"><i class="fas fa-xmark"></i></button></div>
+    <div class="dialog-grid"><div><span class="detail-label">Email</span><a id="dialog-email" href="#"></a></div><div><span class="detail-label">Phone</span><a id="dialog-phone" href="#"></a></div><div><span class="detail-label">Service</span><strong id="dialog-service"></strong></div><div><span class="detail-label">Submitted</span><strong id="dialog-date"></strong></div></div>
+    <div class="message-block"><span class="detail-label">Message</span><p id="dialog-message"></p></div>
+    <label class="dialog-status">Status<select id="dialog-status"><option>New</option><option>Contacted</option><option>In Discussion</option><option>Won</option><option>Lost</option></select></label>
+    <div class="dialog-actions"><span class="save-feedback" id="save-feedback" role="status"></span><button class="btn-primary" id="save-status" type="button"><i class="fas fa-check"></i> Save status</button></div>
+  </dialog>
+  <div class="dialog-backdrop" id="dialog-backdrop" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

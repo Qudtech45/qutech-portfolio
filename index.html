@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QudTech — Ibrahim Qudus | Web Developer & AI Solutions</title>
+<meta name="description" content="Professional websites, web apps, and AI-powered solutions by Ibrahim Qudus — QudTech." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./fontawesome-free-6.4.2-web/css/all.css">
+</head>
+<body>
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="progress-bar" id="progress-bar"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-logo">Qud<span>Tech</span></div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="loader-percent" id="loader-pct">0%</div>
+</div>
+
+<!-- BACKGROUND PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/+234 9063175893" target="_blank" rel="noopener" class="whatsapp-fab" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="back-top" aria-label="Back to top">
+  <i class="fas fa-arrow-up" style="font-size:0.85rem"></i>
+</button>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">Qud<span>Tech</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary" style="padding:0.65rem 1.3rem;font-size:0.88rem">Hire Me</a>
+        <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#portfolio" class="mobile-link">Portfolio</a>
+  <a href="#pricing" class="mobile-link">Pricing</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+          <span class="dot"></span>
+          Available for Projects
+        </div>
+        <h1 class="hero-headline reveal reveal-delay-1">
+          I Build Modern Websites That
+          <span class="gradient-text"> Grow Businesses</span>
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+          Professional websites, web apps, and UI/UX Design for startups, businesses, and creators — built by Ibrahim Qudus at QudTech.
+        </p>
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Hire Me
+          </a>
+          <a href="#portfolio" class="btn btn-outline">
+            <i class="fas fa-eye"></i> View Portfolio
+          </a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+          <div class="hero-stat">
+            <div class="hero-stat-num">10<span>+</span></div>
+            <div class="hero-stat-label">Projects Completed</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">10<span>+</span></div>
+            <div class="hero-stat-label">Happy Clients</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">1<span>yrs</span></div>
+            <div class="hero-stat-label">Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay-2">
+        <div style="position:relative;display:inline-block;width:100%">
+          <div class="hero-code-window">
+            <div class="code-window-bar">
+              <span class="code-dot code-dot-r"></span>
+              <span class="code-dot code-dot-y"></span>
+              <span class="code-dot code-dot-g"></span>
+              <span class="code-window-title">qudtech_project.js</span>
+            </div>
+            <div class="code-body">
+              <div class="code-line"><span class="code-ln">1</span><span class="cmt">// QudTech — Premium Web Solutions</span></div>
+              <div class="code-line"><span class="code-ln">2</span><span class="kw">const </span><span class="var">developer</span><span class="punc"> = {</span></div>
+              <div class="code-line"><span class="code-ln">3</span>&nbsp;&nbsp;<span class="str">name</span><span class="punc">: </span><span class="str">"Ibrahim Qudus"</span><span class="punc">,</span></div>
+              <div class="code-line"><span class="code-ln">4</span>&nbsp;&nbsp;<span class="str">brand</span><span class="punc">: </span><span class="str">"QudTech"</span><span class="punc">,</span></div>
+              <div class="code-line"><span class="code-ln">5</span>&nbsp;&nbsp;<span class="str">skills</span><span class="punc">: [</span><span class="str">"React"</span><span class="punc">, </span><span class="str">"Node"</span><span class="punc">, </span><span class="str">"javascript"</span><span class="punc">],</span></div>
+              <div class="code-line"><span class="code-ln">6</span>&nbsp;&nbsp;<span class="fn">buildWebsite</span><span class="punc">() {</span></div>
+              <div class="code-line"><span class="code-ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return </span><span class="str">"🚀 Success!"</span></div>
+              <div class="code-line"><span class="code-ln">8</span>&nbsp;&nbsp;<span class="punc">}</span></div>
+              <div class="code-line"><span class="code-ln">9</span><span class="punc">};</span></div>
+              <div class="code-line"><span class="code-ln">10</span>&nbsp;</div>
+              <div class="code-line"><span class="code-ln">11</span><span class="kw">const </span><span class="var">result</span><span class="punc"> = </span><span class="var">developer</span><span class="punc">.</span><span class="fn">buildWebsite</span><span class="punc">();</span></div>
+              <div class="code-line"><span class="code-ln">12</span><span class="cmt">// → Your dream site, delivered.</span></div>
+            </div>
+          </div>
+
+          <div class="tech-badge badge-1">
+            <i class="fab fa-react"></i> React.js
+          </div>
+          <div class="tech-badge badge-2">
+            <i class="fas fa-code"></i> Javascript
+          </div>
+          <div class="tech-badge badge-3">
+            <i class="fab fa-node-js"></i> Node.js
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ambient code snippets -->
+  <div class="ambient-code" style="top:15%;left:5%;transform:rotate(-8deg)">const build = () => success();</div>
+  <div class="ambient-code" style="bottom:20%;right:3%;transform:rotate(5deg)">npm run deploy --production</div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-frame glass-card">
+          <div class="about-img-placeholder">👨‍💻</div>
+          <div class="about-img-overlay"></div>
+        </div>
+        <div class="about-badge-exp">
+          <div class="big">1+</div>
+          <div class="small">Years<br>Experience</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-label reveal">About Me</span>
+        <h2 class="section-title reveal reveal-delay-1">The Developer Behind <span>QudTech</span></h2>
+        <p class="about-desc reveal reveal-delay-2">
+          I am a passionate web developer focused on building modern, fast, and responsive websites that help businesses establish a powerful online presence. With expertise spanning front-end design to UI/UX Design, I turn complex problems into elegant digital solutions. Based in Nigeria, I serve clients globally with a commitment to quality and on-time delivery.
+        </p>
+
+        <div class="skills-list reveal reveal-delay-3">
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Frontend Development</span>
+              <span class="skill-pct" data-pct="92">92%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">UI/UX Design</span>
+              <span class="skill-pct" data-pct="90">90%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span class="skill-name">Web App Development</span>
+              <span class="skill-pct" data-pct="85">85%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+         
+        </div>
+
+        <div class="about-stats reveal reveal-delay-4">
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">10<span>+</span></div>
+            <div class="about-stat-label">Projects Done</div>
+          </div>
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">10<span>+</span></div>
+            <div class="about-stat-label">Clients Served</div>
+          </div>
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">100<span>%</span></div>
+            <div class="about-stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="section services-bg" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What I Do</span>
+      <h2 class="section-title">Premium <span>Services</span></h2>
+      <p class="section-sub">From a sleek landing page to a full-stack web application — I bring your vision to life with precision and performance.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-code"></i></div>
+        <div class="service-title">Website Development</div>
+        <p class="service-desc">Custom, fast, and fully responsive websites built with modern standards — from simple brochure sites to complex platforms.</p>
+        <a href="#contact" class="service-link">Start a project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fas fa-rocket"></i></div>
+        <div class="service-title">Landing Page Design</div>
+        <p class="service-desc">High-converting landing pages engineered to capture leads, drive sales, and make an unforgettable first impression.</p>
+        <a href="#contact" class="service-link">Start a project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="service-title">E-commerce Websites</div>
+        <p class="service-desc">Sell online with a professional storefront — secure payments, product management, and optimized checkout flows.</p>
+        <a href="#contact" class="service-link">Start a project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="service-title">Web App Development</div>
+        <p class="service-desc">Full-stack web applications with authentication, dashboards, APIs, and real-time features for modern businesses.</p>
+        <a href="#contact" class="service-link">Start a project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fas fa-computer"></i></div>
+        <div class="service-title">UI/UX Design</div>
+        <p class="service-desc">Standard designs of apps and websites to make development easier and faster</p>
+        <a href="#contact" class="service-link">Start a project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fas fa-tools"></i></div>
+        <div class="service-title">Website Maintenance</div>
+        <p class="service-desc">Keep your site fast, secure, and up to date with ongoing maintenance packages tailored to your needs.</p>
+        <a href="#contact" class="service-link">Start a project <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO
+     ============================================================ -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">My Work</span>
+      <h2 class="section-title">Selected <span>Projects</span></h2>
+      <p class="section-sub">A curated showcase of websites, web apps, UI/UX Design and AI solutions I've built for clients and personal projects.</p>
+    </div>
+
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="website">Websites</button>
+      <button class="filter-btn" data-filter="ui/ui">UI/UX Design projects</button>
+      <button class="filter-btn" data-filter="landing">Landing Pages</button>
+      <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal" data-cat="website">
+        <div class="portfolio-thumb">
+          <i class="fas fa-building portfolio-thumb-icon"></i>
+          <div class="portfolio-thumb-gradient">
+            <a href="#" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fas fa-external-link-alt"></i> Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">React</span>
+            <span class="portfolio-tag">Node.js</span>
+            <span class="portfolio-tag">MongoDB</span>
+          </div>
+          <div class="portfolio-title">Corporate Business Platform</div>
+          <p class="portfolio-desc">A full-featured corporate site with service pages, team directory, and client portal for a Lagos-based firm.</p>
+          <div class="portfolio-actions">
+            <a href="#" class="portfolio-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" class="portfolio-btn"><i class="fab fa-github"></i> Source Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal reveal-delay-1" data-cat="ai">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#060f1e,#0d2040)">
+          <i class="fas fa-robot portfolio-thumb-icon"></i>
+          <div class="portfolio-thumb-gradient">
+            <a href="#" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fas fa-external-link-alt"></i> Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">Claude API</span>
+            <span class="portfolio-tag">WhatsApp</span>
+            <span class="portfolio-tag">Supabase</span>
+          </div>
+          <div class="portfolio-title">AI WhatsApp Customer Bot</div>
+          <p class="portfolio-desc">An intelligent AI chatbot deployed on WhatsApp for an SME, handling 500+ customer queries daily with zero human effort.</p>
+          <div class="portfolio-actions">
+            <a href="#" class="portfolio-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" class="portfolio-btn"><i class="fab fa-github"></i> Source Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal reveal-delay-2" data-cat="landing">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#080820,#0a1530)">
+          <i class="fas fa-rocket portfolio-thumb-icon"></i>
+          <div class="portfolio-thumb-gradient">
+            <a href="#" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fas fa-external-link-alt"></i> Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">HTML/CSS</span>
+            <span class="portfolio-tag">JavaScript</span>
+          </div>
+          <div class="portfolio-title">SaaS Product Landing Page</div>
+          <p class="portfolio-desc">A conversion-optimised landing page for a B2B SaaS startup — achieved 38% sign-up rate within the first month of launch.</p>
+          <div class="portfolio-actions">
+            <a href="#" class="portfolio-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" class="portfolio-btn"><i class="fab fa-github"></i> Source Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal" data-cat="ecommerce">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#040d20,#071838)">
+          <i class="fas fa-shopping-bag portfolio-thumb-icon"></i>
+          <div class="portfolio-thumb-gradient">
+            <a href="#" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fas fa-external-link-alt"></i> Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">Next.js</span>
+            <span class="portfolio-tag">Paystack</span>
+            <span class="portfolio-tag">Supabase</span>
+          </div>
+          <div class="portfolio-title">Fashion E-commerce Store</div>
+          <p class="portfolio-desc">A full-stack online store with Paystack integration, inventory management, and order tracking for a Nigerian fashion brand.</p>
+          <div class="portfolio-actions">
+            <a href="#" class="portfolio-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" class="portfolio-btn"><i class="fab fa-github"></i> Source Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal reveal-delay-1" data-cat="website">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#020c1e,#0a1a30)">
+          <i class="fas fa-graduation-cap portfolio-thumb-icon"></i>
+          <div class="portfolio-thumb-gradient">
+            <a href="#" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fas fa-external-link-alt"></i> Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.8rem"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">React</span>
+            <span class="portfolio-tag">Firebase</span>
+          </div>
+          <div class="portfolio-title">EdTech Learning Platform</div>
+          <p class="portfolio-desc">A full online learning platform with course management, video lessons, quizzes, and a student progress dashboard.</p>
+          <div class="portfolio-actions">
+            <a href="#" class="portfolio-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" class="portfolio-btn"><i class="fab fa-github"></i> Source Code</a>
+          </div>
+        </div>
+      </div>
+
+     
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section class="section pricing-bg" id="pricing">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center">
+      <span class="section-label">Investment</span>
+      <h2 class="section-title">Transparent <span>Pricing</span></h2>
+      <p class="section-sub" style="margin:0 auto">No hidden fees. No surprises. Choose the plan that matches your project scope, or reach out for a custom quote.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card glass-card reveal">
+        <div class="pricing-plan">Starter</div>
+        
+        <p class="pricing-desc">Perfect for small businesses and personal brands needing a clean, professional online presence.</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><i class="fas fa-check"></i> Up to 5 Pages</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Fully Mobile Responsive</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Contact Form</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> WhatsApp Button</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Google Analytics Setup</li>
+          <li class="pricing-feature unavail"><i class="fas fa-times"></i> Custom Design System</li>
+          <li class="pricing-feature unavail"><i class="fas fa-times"></i> AI Chatbot</li>
+          <li class="pricing-feature unavail"><i class="fas fa-times"></i> E-commerce</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline pricing-cta">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-plan">Professional</div>
+      
+        <p class="pricing-desc">Full-featured websites and landing pages for growing businesses that demand quality and performance.</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><i class="fas fa-check"></i> Up to 10 Pages</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Custom Design System</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> SEO Optimisation</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Fast Loading Performance</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Contact + WhatsApp</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> CMS Integration</li>
+          <li class="pricing-feature unavail"><i class="fas fa-times"></i> Web Application</li>
+          <li class="pricing-feature unavail"><i class="fas fa-times"></i> AI Chatbot</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary pricing-cta">Get Started</a>
+      </div>
+
+      <div class="pricing-card glass-card reveal reveal-delay-2">
+        <div class="pricing-plan">Premium</div>
+        <p class="pricing-desc">Enterprise-grade web applications and AI-powered platforms built for scale, performance, and impact.</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><i class="fas fa-check"></i> Full Web Application</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> AI Chatbot Integration</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Advanced Animations</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Custom Dashboard</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> API Development</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> E-commerce Ready</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> Priority Support</li>
+          <li class="pricing-feature"><i class="fas fa-check"></i> 90-Day Maintenance</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline pricing-cta">Get Started</a>
+      </div>
+
+    </div>
+    <p class="reveal" style="text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--white-30)">
+      Need a custom scope? <a href="#contact" style="color:var(--blue-bright)">Let's talk</a> — custom quotes available.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Client Reviews</span>
+      <h2 class="section-title">What Clients <span>Say</span></h2>
+      <p class="section-sub">Real results from real clients. Here's how QudTech has made a difference for businesses across Nigeria and beyond.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card glass-card reveal">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Ibrahim delivered our e-commerce site in record time and it exceeded every expectation. Our online sales jumped 60% within two months of launch. Absolutely phenomenal work."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AO</div>
+          <div>
+            <div class="testimonial-name">Amara Okonkwo</div>
+            <div class="testimonial-company">CEO, StyleHaven Lagos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card glass-card reveal reveal-delay-1">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Qudtech is incredibly responsive and talented. He rebuilt our entire platform from scratch and it's now faster, more secure, and our users love the new interface. Will work with him again for sure."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TF</div>
+          <div>
+            <div class="testimonial-name">Tunde Fashola</div>
+            <div class="testimonial-company">Founder, QuickDeliver NG</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card glass-card reveal reveal-delay-2">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Clean code, stunning design, and zero headaches. QudTech built our landing page and it's already converting at rates our previous agency could never achieve. Highly recommended!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">NK</div>
+          <div>
+            <div class="testimonial-name">Ngozi Kalu</div>
+            <div class="testimonial-company">Marketing Lead, FinEdge</div>
+          </div>
+        </div>
+      </div>
+
+      
+        </div>
+      </div>
+
+      
+        </div>
+      </div>
+
+      
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section" id="faq" style="background:linear-gradient(180deg,transparent,rgba(26,111,255,0.03),transparent)">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      <p class="section-sub" style="margin:0 auto">Everything you need to know before we start working together.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q">
+          How long does it take to build a website?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">A standard 5-page website typically takes 5–10 days. Landing pages are usually ready within 3–5 days. Web applications and AI integrations can take 3–6 weeks depending on complexity. I'll give you a precise timeline during our project scoping call.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">
+          What information do you need to get started?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">I'll need your business name, services/products, brand colors and logo (or I can create one), website goals, example sites you like, and any content you want included. We'll go through all of this together in a short kick-off call.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">
+          Do you offer revisions after delivery?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Yes. Every project includes 2 rounds of revisions at no extra cost. Major redesign requests outside the original scope may incur additional charges, which I'll always communicate transparently before proceeding.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">
+          Can you integrate AI chatbots with WhatsApp?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Absolutely. This is one of my specialties. I build AI-powered WhatsApp bots using the Claude API and Twilio/WhatsApp Business API that can handle customer queries, bookings, lead capture, and more — all on autopilot.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">
+          What payment methods do you accept?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">I accept bank transfers (Nigerian banks), Paystack, and international transfers for clients outside Nigeria. A 50% deposit is required to begin work, with the balance due on final delivery.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">
+          Will my website be mobile-friendly?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Every single website I build is fully responsive and tested across all screen sizes — from small phones to large desktop monitors. Mobile-first development is non-negotiable at QudTech.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <span class="section-label reveal">Get In Touch</span>
+        <h2 class="section-title reveal reveal-delay-1">Let's Build Something <span>Great</span></h2>
+        <p class="contact-info-desc reveal reveal-delay-2">
+          Ready to take your business online or level up your existing site? Fill in the form and I'll get back to you within 24 hours.
+        </p>
+        <div class="contact-channels reveal reveal-delay-3">
+          <a href="mailto:qudtech923@gmail.com" class="contact-channel">
+            <div class="contact-channel-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-channel-label">Email</div>
+              <div class="contact-channel-val">qudtech923@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://wa.me/+234 9063175893" target="_blank" class="contact-channel">
+            <div class="contact-channel-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-channel-label">WhatsApp</div>
+              <div class="contact-channel-val">+234 9063175893</div>
+            </div>
+          </a>
+          <div class="contact-channel">
+            <div class="contact-channel-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-channel-label">Location</div>
+              <div class="contact-channel-val">Nigeria (Remote — Available Worldwide)</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-socials reveal reveal-delay-4">
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.instagram.com/qudtech24" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/Spi Hunter" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.tiktok.com/@qudtech" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <form class="contact-form glass-card reveal reveal-delay-2" id="contact-form" novalidate>
+        <div class="form-grid">
+          <div class="form-row">
+            <label class="form-label" for="cf-name">Full Name *</label>
+            <input class="form-input" id="cf-name" type="text" placeholder="Amara Johnson" />
+            <div class="form-error-msg" id="err-name">Please enter your name.</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="cf-email">Email Address *</label>
+            <input class="form-input" id="cf-email" type="email" placeholder="you@example.com" />
+            <div class="form-error-msg" id="err-email">Please enter a valid email.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="cf-phone">Phone / WhatsApp</label>
+          <input class="form-input" id="cf-phone" type="tel" placeholder="+234 800 000 0000" />
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="cf-service">Service Needed *</label>
+          <select class="form-input" id="cf-service" style="appearance:none;cursor:none">
+            <option value="" disabled selected>Select a service…</option>
+            <option>Website Development</option>
+            <option>Landing Page Design</option>
+            <option>E-commerce Website</option>
+            <option>Web Application</option>
+            <option>AI Chatbot Integration</option>
+            <option>Website Maintenance</option>
+            <option>Other / Not sure</option>
+          </select>
+          <div class="form-error-msg" id="err-service">Please select a service.</div>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="cf-msg">Project Description *</label>
+          <textarea class="form-textarea" id="cf-msg" placeholder="Tell me about your project — what do you need, when do you need it, and any other details…"></textarea>
+          <div class="form-error-msg" id="err-msg">Please describe your project.</div>
+        </div>
+        <button class="btn btn-primary form-submit" id="form-submit" type="submit">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <div class="form-success" id="form-success">
+          <i class="fas fa-check-circle"></i> &nbsp; Message sent! I'll reply within 24 hours.
+        </div>
+        <div class="form-error-msg" id="form-submit-error" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand reveal">
+        <span class="nav-logo">Qud<span>Tech</span></span>
+        <p class="footer-brand-desc">Building premium digital experiences that help Nigerian and global businesses grow, compete, and win online.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/qudtech24" class="footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="footer-social" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.facebook.com/Spi Hunter" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.tiktok.com/@qudtech" class="footer-social" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">Landing Pages</a></li>
+          <li><a href="#services">Web Applications</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">Maintenance</a></li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-delay-3">
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:qudtech923@gmail.com">qudtech923@gmail.com</a></li>
+          <li><a href="https://wa.me/+234 9063175893">WhatsApp</a></li>
+          <li><a href="#">Nigeria (Remote)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom reveal">
+      <p class="footer-copy">&copy; 2025 <span>QudTech</span> — Ibrahim Qudus. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="footer-social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="footer-social" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.facebook.com/Spi Hunter" target="_blank" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.tiktok.com/@qudtech" class="footer-social" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
